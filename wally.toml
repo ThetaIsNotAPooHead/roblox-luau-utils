@@ -1,0 +1,12 @@
+[package]
+name = "thetaisnotapoohead/roblox-luau-utils"
+description = "Signal, Cleanup, Timing, Retry and TableUtil for Roblox"
+version = "0.1.0"
+license = "MIT"
+authors = ["ThetaIsNotAPooHead"]
+realm = "shared"
+registry = "https://github.com/UpliftGames/wally-index"
+repository = "https://github.com/ThetaIsNotAPooHead/roblox-luau-utils"
+exclude = ["tests", "test.project.json", "*.rbxl"]
+
+[dependencies]

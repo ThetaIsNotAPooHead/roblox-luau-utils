@@ -1,0 +1,13 @@
+{
+  "name": "roblox-luau-utils-tests",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Utils": { "$path": "src" },
+      "Tests": { "$path": "tests" }
+    },
+    "ServerScriptService": {
+      "RunTests": { "$path": "tests/RunTests.server.luau" }
+    }
+  }
+}
