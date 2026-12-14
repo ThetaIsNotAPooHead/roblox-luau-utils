@@ -6,7 +6,7 @@ Small, dependency-free Luau utilities for Roblox games. Five modules you end up 
 |---|---|
 | **Signal** | Fast custom events. Tables pass by reference. Errors in one handler don't break the others |
 | **Cleanup** | Tracks connections, instances, threads and objects, then tears them all down in one call. No more leaks |
-| **Timing** | `debounce`, `throttle`, and per-player `cooldown` |
+| **Timing** | `debounce`, `throttle`, per-player `cooldown`, and repeating `every` |
 | **Retry** | Retries DataStore/HTTP calls with exponential backoff |
 | **TableUtil** | `deepCopy`, `reconcile` (for saved data), `shuffle`, `keys`, `count`, `weightedPick` (loot tables) |
 
@@ -74,6 +74,10 @@ DashRemote.OnServerEvent:Connect(function(player)
 	if not canDash(player) then return end
 	dash(player)
 end)
+
+-- Check for orphans every 30 seconds; stop is cleanup-safe
+local stop = Timing.every(30, checkForOrphans)
+cleanup:Add(stop)
 ```
 
 ### Retry

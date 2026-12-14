@@ -265,6 +265,20 @@ return function(Utils)
 		eq(last, 3, "last args")
 	end)
 
+	test("Timing.every repeats until stopped", function()
+		local calls = 0
+		local stop = Timing.every(0.03, function()
+			calls += 1
+		end)
+		task.wait(0.12)
+		eq(calls >= 2, true, "repeats")
+		stop()
+		local stopped = calls
+		task.wait(0.08)
+		eq(calls, stopped, "stops")
+		eq(pcall(stop), true, "stop is idempotent")
+	end)
+
 	-- Retry ----------------------------------------------------------------
 	test("Retry succeeds after failures", function()
 		local tries = 0
